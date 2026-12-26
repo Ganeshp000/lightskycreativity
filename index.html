@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lightskycreativity</title>
-<meta name="claude:search" content="Portfolio website for lightskycreativity, a video editing studio for all types of video. Visitors watch six vertical reels in a looping gallery, pull one frame apart into layers, and contact the studio by Instagram or email. The whole page is one moving sky that goes from morning to night as you scroll.">
+<meta name="claude:search" content="Portfolio website for lightskycreativity, a video editing studio for all types of video. Visitors watch six vertical reels in a looping gallery, pull one playing shot apart into layers, and contact the studio by Instagram or email. The whole page is one moving sky that goes from morning to night as you scroll.">
 <meta name="description" content="lightskycreativity edits every kind of video: reels, YouTube, podcasts, ads, brand and AI avatar videos. See the work and send a clip.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lightskycreativity">
@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://ganeshp000.github.io/lightskycreativity/media/share.jpg">
 <link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..500&family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#06204a;--sky:#3f9bf0;--sun:#ffd23f;--red:#d8232a;--white:#fff;--fg:var(--ink);--gut:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;min-width:0}
@@ -74,12 +74,10 @@ nav{justify-content:flex-end}
 .stack{position:relative;height:88%;aspect-ratio:9/16;transform-style:preserve-3d;transform:rotateY(calc(var(--s)*-46deg)) rotateX(calc(var(--s)*9deg)) scale(calc(1 - var(--s)*.14))}
 .lay{position:absolute;inset:0;border-radius:18px;transform:translateZ(calc(var(--s)*var(--z)*1px));overflow:hidden}
 .lay::after{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid #fff;opacity:calc(var(--s)*.75)}
-.l1{background:#f4f6f9;box-shadow:0 50px 90px -30px rgba(4,20,60,.55)}
-.l2 span{position:absolute;left:0;right:0;font-kerning:none;top:13%;text-align:center;color:var(--red);font:900 100px/.8 Anybody,sans-serif;font-stretch:55%;letter-spacing:.01em}
-.l3 img{position:absolute;width:158%;left:-29%;bottom:0;max-width:none}
-.l4 svg{position:absolute;inset:0;width:100%;height:100%}
-.l4 text{font:700 29px Anybody,sans-serif;font-stretch:100%;fill:var(--red)}
-.l4 em{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:rgba(20,24,32,.86);color:#fff;border-radius:7px;padding:4px 14px;font-style:normal;font-size:15px}
+.lay canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lay{background:center/cover no-repeat}.stack.live .lay{background-image:none!important}
+.l1{box-shadow:0 50px 90px -30px rgba(4,20,60,.55)}.stack.live .l1{background-color:#fefefe}
+#lv{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
 .pull{margin-top:34px;display:block;max-width:420px}
 .pull span{display:block;margin-bottom:8px;font-weight:600}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;color:inherit;cursor:grab}
@@ -161,14 +159,14 @@ dialog video{height:min(88dvh,1280px);max-width:94vw;aspect-ratio:9/16;border-ra
 </section>
 
 <section class="craft" id="craft">
- <div><h2>One frame, pulled apart</h2>
-  <p class="lead">Every shot is cut into layers, so the words can sit behind a head and the captions can bend around a shoulder. Drag to see what goes into a single second.</p>
+ <div><h2>One shot, pulled apart</h2>
+  <p class="lead">Every shot is cut into layers, so big words can sit behind a head while captions and emojis stay in front. Drag to see what goes into nine seconds of video.</p>
   <label class="pull" for="spread"><span>Pull the layers apart</span><input id="spread" type="range" min="0" max="100" value="62"></label></div>
- <div class="stage"><div class="stack" id="stack" style="--s:.62">
-  <div class="lay l1" style="--z:-300"></div>
-  <div class="lay l2" style="--z:-100"><span id="fans">FANS</span></div>
-  <div class="lay l3" style="--z:100"><img src="media/avatar.webp" alt="AI avatar in a white t-shirt, cut out from the background"></div>
-  <div class="lay l4" style="--z:300"><svg viewBox="0 0 360 640" aria-hidden="true"><path id="arc" d="M34 440 Q180 570 326 440" fill="none"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%">An edit they send to</textPath></text></svg><em>everyone</em></div>
+ <div class="stage"><div class="stack" id="stack" style="--s:.62" role="img" aria-label="A playing AI avatar reel in four layers: the page, the big red words, the avatar, and the captions with likes and emojis">
+  <div class="lay l1" style="--z:-300;background-image:url(media/layer-world.webp)"></div>
+  <div class="lay l2" style="--z:-100;background-image:url(media/layer-words.webp)"></div>
+  <div class="lay l3" style="--z:100;background-image:url(media/layer-person.webp)"></div>
+  <div class="lay l4" style="--z:300;background-image:url(media/layer-front.webp)"></div>
  </div></div>
 </section>
 
@@ -236,8 +234,7 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const word=document.querySelector('.word'),fit=()=>{
  word.style.fontSize='100px';[...word.children].forEach(s=>s.style.fontSize='');const W=document.documentElement.clientWidth,two=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches,ws=[...word.children].map(s=>s.getBoundingClientRect().width);
  if(two){word.style.fontSize='100px';[...word.children].forEach(s=>{s.style.display='inline-block';s.style.fontSize='100px';const w=s.getBoundingClientRect().width;s.style.display='';s.style.fontSize=100*Math.min(W-36,innerHeight*.62)/w+'px'})}
- else{[...word.children].forEach(s=>s.style.fontSize='');word.style.fontSize=100*(W*.955)/(ws[0]+ws[1])+'px'}
- const f=$('fans');f.style.fontSize='100px';f.style.display='inline-block';f.style.right='auto';const fw=f.offsetWidth;f.style.display='';f.style.right='0';f.style.fontSize=100*f.parentNode.offsetWidth*.86/fw+'px'};
+ else{[...word.children].forEach(s=>s.style.fontSize='');word.style.fontSize=100*(W*.955)/(ws[0]+ws[1])+'px'}};
 fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
 
 /* ---------- sky ---------- */
@@ -322,6 +319,20 @@ $('close').onclick=()=>box.close();box.addEventListener('click',e=>{if(e.target=
 
 /* ---------- layers ---------- */
 const sp=$('spread');sp.addEventListener('input',()=>$('stack').style.setProperty('--s',sp.value/100));
+/* one small video holds all four layers: colour on top, cut-out masks under it. WebGL joins them, each layer is copied to its own sheet */
+(()=>{if(calm)return;const st=$('stack'),W=432,H=768;let lv,gl,out,cx,going=false,see=false,lastT=-1;
+ const setup=()=>{out=document.createElement('canvas');out.width=W*4;out.height=H;gl=out.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,preserveDrawingBuffer:true});if(!gl)return false;
+  const p=gl.createProgram();[[gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D m;void main(){float i=min(3.,floor(v.x*4.));vec2 l=vec2(v.x*4.-i,v.y);vec2 q=clamp(l,vec2(.004,.002),vec2(.996,.998));
+   vec3 c=max(vec3(0.),texture2D(m,vec2((i+q.x)/4.,q.y*2./3.)).rgb-.012)/.988;vec2 k=clamp(l,vec2(.008,.005),vec2(.992,.995));float a=i<.5?1.:smoothstep(.03,.97,texture2D(m,vec2((i+k.x*.5)/4.,(2.+k.y)/3.)).r);gl_FragColor=vec4(c,max(a,max(c.r,max(c.g,c.b))));}`]].forEach(([t,x])=>{const s=gl.createShader(t);gl.shaderSource(s,x);gl.compileShader(s);gl.attachShader(p,s)});
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,x])=>gl.texParameteri(gl.TEXTURE_2D,k,x));gl.viewport(0,0,W*4,H);
+  cx=[...st.querySelectorAll('.lay')].map(l=>{const c=document.createElement('canvas');c.width=W;c.height=H;l.append(c);return c.getContext('2d')});
+  lv=Object.assign(document.createElement('video'),{id:'lv',muted:true,loop:true,playsInline:true,preload:'auto',src:'media/layers.mp4'});lv.setAttribute('playsinline','');lv.setAttribute('aria-hidden','true');st.parentNode.append(lv);return true};
+ const paint=()=>{if(lv.readyState<2||lv.currentTime===lastT)return;lastT=lv.currentTime;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,lv);gl.drawArrays(gl.TRIANGLES,0,3);cx.forEach((c,i)=>{c.globalCompositeOperation='copy';c.drawImage(out,i*W,0,W,H,0,0,W,H)});st.classList.add('live')};
+ const next=()=>{if(!see){going=false;return}try{paint()}catch(e){going=false;see=false;lv.pause();st.classList.remove('live');st.querySelectorAll('canvas').forEach(c=>c.remove());gl=null;return}lv.requestVideoFrameCallback?lv.requestVideoFrameCallback(next):requestAnimationFrame(next)};
+ const play=()=>{if(!see||!lv||!gl)return;lv.play().catch(()=>{});if(!going){going=true;next()}};
+ new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see){if(!lv){try{if(!setup()){gl=null;lv=1;return}}catch(x){gl=null;lv=1;return}}play()}else if(lv&&lv.pause)lv.pause()},{rootMargin:'120px'}).observe(st);
+ ['touchend','click'].forEach(e=>addEventListener(e,()=>{if(see&&lv&&lv.paused)play()},{passive:true}))})();
 requestAnimationFrame(frame);
 }
 </script>
