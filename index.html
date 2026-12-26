@@ -66,7 +66,7 @@ body.night main{text-shadow:0 1px 20px rgba(28,10,62,.55),0 0 2px rgba(28,10,62,
 .cmp canvas{width:100%;height:100%;display:block;border-radius:22px;background:#0a2a5c url(media/before-after.jpg) 100% 0/200% 100%;box-shadow:0 50px 90px -34px rgba(4,20,60,.6)}
 .cmp i{position:absolute;top:-16px;bottom:-16px;width:3px;margin-left:-1.5px;background:#fff;left:calc(var(--c)*100%);pointer-events:none}
 .cmp i::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306204a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6l-5 6 5 6M16 6l5 6-5 6'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 8px 24px rgba(4,20,60,.35)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.cmp{-webkit-user-select:none;user-select:none}
 .cmp:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:22px;border-radius:22px}
 .cmp span{position:absolute;top:50%;font:300 clamp(60px,10.5vw,176px)/.8 Newsreader,Georgia,serif;letter-spacing:-.05em;transform:translateY(-56%);pointer-events:none}
 .cmp .b4{right:calc(100% + 3.2vw);opacity:calc(.18 + var(--c)*.82)}.cmp .af{left:calc(100% + 3.2vw);opacity:calc(1 - var(--c)*.82)}
@@ -287,11 +287,18 @@ if(!calm){const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting
  const li=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-38% 0px -42% 0px'});document.querySelectorAll('.do dl div').forEach(e=>li.observe(e))}
 
 /* ---------- raw against edit: one video, both halves on the same frame ---------- */
-(()=>{const b=$('cmp'),c=b.querySelector('canvas'),x=c.getContext('2d'),n=b.querySelector('input');let v=null,see=false,run=false,k=.5,to=.5,held=false;
+(()=>{const b=$('cmp'),c=b.querySelector('canvas'),x=c.getContext('2d'),n=b.querySelector('input');let v=null,see=false,run=false,k=calm?.5:.93,to=k,held=false;
  const paint=()=>{const w=v&&v.readyState>1?v.videoWidth/2:0;if(!w)return;const h=v.videoHeight,e=k*540;x.drawImage(v,w,0,w,h,0,0,540,960);if(e>1)x.drawImage(v,0,0,w*k,h,0,0,e,960)};
- const tick=()=>{if(!see){run=false;return}if(!held&&!calm){const r=b.getBoundingClientRect(),m=clamp(((r.top+r.height/2)/innerHeight-.18)/.72);to=clamp(m*1.5-.25,.04,.96)}k+=(to-k)*(held?.45:.10);b.style.setProperty('--c',k.toFixed(4));paint();requestAnimationFrame(tick)};
- n.addEventListener('input',()=>{held=true;to=n.value/100});
- new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see){if(!v){v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:'media/before-after.mp4'});v.setAttribute('playsinline','')}if(!calm)v.play().catch(()=>{});if(!run){run=true;tick()}}else v?.pause()},{rootMargin:'80px'}).observe(b);
+ /* the line travels from raw to edit and back by itself; hold it and it is yours, let go and it carries on */
+ const A=.93,B=.07,GO=3.4,REST=.8;let u=0,dir=1,rest=.5,last=0,free=0,down=false;
+ const mine=v=>{held=true;to=clamp(v,.02,.98);free=performance.now()+1500},pos=e=>{const r=b.getBoundingClientRect();return(e.clientX-r.left)/r.width};
+ const tick=now=>{if(!see){run=false;last=0;return}const d=last?Math.min(.05,(now-last)/1000):0;last=now;
+  if(held&&!down&&now>free&&!calm){held=false;const w=clamp((A-k)/(A-B));u=Math.acos(1-2*w)/Math.PI;rest=0;if(u>.97)dir=-1;if(u<.03)dir=1}
+  if(held)k+=(to-k)*(1-Math.exp(-d*28));else if(!calm){if(rest>0)rest-=d;else{u+=dir*d/GO;if(u>=1||u<=0){u=clamp(u);dir=-dir;rest=REST}}k=A-(A-B)*(.5-.5*Math.cos(Math.PI*u))}
+  if(!held)n.value=k*100;b.style.setProperty('--c',k.toFixed(4));paint();requestAnimationFrame(tick)};
+ n.addEventListener('input',()=>mine(n.value/100));
+ b.addEventListener('pointerdown',e=>{if(e.button)return;down=true;b.setPointerCapture(e.pointerId);mine(pos(e))});b.addEventListener('pointermove',e=>{if(down)mine(pos(e))});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>{if(down){down=false;free=performance.now()+1500}}));
+ new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see){if(!v){v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:'media/before-after.mp4'});v.setAttribute('playsinline','')}if(!calm)v.play().catch(()=>{});if(!run){run=true;requestAnimationFrame(tick)}}else v?.pause()},{rootMargin:'80px'}).observe(b);
  ['touchend','click','scroll'].forEach(e=>addEventListener(e,()=>{if(see&&v?.paused&&!calm)v.play().catch(()=>{})},{passive:true}))})();
 
 /* ---------- looping gallery: the wrap and speed-bend follow bizarro/infinite-webl-gallery (MIT) ---------- */
