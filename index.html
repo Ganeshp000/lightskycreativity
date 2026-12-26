@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lightskycreativity</title>
+<meta name="claude:search" content="Portfolio website for lightskycreativity, a video editing studio for all types of video. Visitors watch six vertical reels in a looping gallery, pull one frame apart into layers, and contact the studio by Instagram or email. The whole page is one moving sky that goes from morning to night as you scroll.">
+<meta name="description" content="lightskycreativity edits every kind of video: reels, YouTube, podcasts, ads, brand and AI avatar videos. See the work and send a clip.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..500&family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06204a;--sky:#3f9bf0;--sun:#ffd23f;--red:#d8232a;--white:#fff;--fg:var(--ink);--gut:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:0;scroll-behavior:smooth;scroll-padding-top:72px;background:#3f9bf0}
+body{margin:0;color:var(--fg);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;transition:color .7s}
+body.night{--fg:#fff}
+a{color:inherit}h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:6px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+h2{font:300 clamp(44px,7.4vw,112px)/.96 Newsreader,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.04em;text-wrap:balance}
+.lead,dd,.steps p{text-wrap:pretty}
+.lead{max-width:34em;font-size:clamp(17px,1.35vw,20px);margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;border:0;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:16px var(--gut)}
+nav{transition:transform .35s}nav.away:not(:focus-within){transform:translateY(-110%)}
+nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+body.down .me,.me:focus-visible{opacity:1;pointer-events:auto}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .me{opacity:0;pointer-events:none;transition:opacity .4s;margin-right:auto;font:400 25px/1 Newsreader,Georgia,serif;letter-spacing:-.03em}
+
+.hero{position:relative;overflow-x:clip;overflow-y:visible;height:100vh;height:100svh;min-height:600px;max-height:1100px}
+.word{position:absolute;left:0;right:0;top:27%;text-align:center;color:#fff;font:300 100px/.95 Newsreader,Georgia,serif;letter-spacing:-.045em;white-space:nowrap;user-select:none}
+.word span{display:inline-block}
+#front{position:absolute;left:0;top:0;width:100%;height:124%;pointer-events:none;z-index:2}
+.pitch{position:absolute;z-index:3;left:var(--gut);bottom:clamp(56px,11vh,120px);width:min(23em,40vw);font-size:clamp(26px,2.5vw,38px);line-height:1.15;font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.go{position:absolute;z-index:3;right:var(--gut);bottom:clamp(56px,11vh,120px)}
+
+.work{position:relative;z-index:3;padding-top:clamp(110px,18vh,200px)}
+.head{padding:0 var(--gut);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head h2{font-size:clamp(42px,5.8vw,88px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center}
+.arrows svg{width:22px;height:22px}
+#rail{--w:clamp(210px,min(25vw,35vh),372px);display:flex;gap:clamp(14px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:56px calc(50vw - var(--w)/2) 120px;margin-bottom:-84px;pointer-events:auto;perspective:1500px;perspective-origin:50% 45%}
+#rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:var(--w);aspect-ratio:9/16;scroll-snap-align:center;border:0;padding:0;background:none;position:relative}
+.card i{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#0a2a5c center/cover;box-shadow:0 40px 70px -30px rgba(4,22,60,.6);will-change:transform;display:block}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card b{position:absolute;left:50%;bottom:22px;width:68px;height:68px;margin:0 -34px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;transition:transform .25s,opacity .3s;opacity:0}
+.card.on b{opacity:1}.card.on:hover b{transform:scale(1.12)}
+.card b svg{width:28px;height:28px;margin-left:4px}
+.now{position:relative;text-align:center;padding:0 var(--gut);min-height:118px}
+.now h3{font:300 clamp(34px,3.3vw,52px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.03em}
+.now p{max-width:32em;margin:8px auto 0}
+
+.craft{position:relative;z-index:3;padding:clamp(120px,20vh,220px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px);align-items:center;max-width:1500px;margin:auto}
+.stage{height:min(78vh,760px);perspective:1700px;display:grid;place-items:center;touch-action:pan-y}
+.stack{position:relative;height:88%;aspect-ratio:9/16;transform-style:preserve-3d;transform:rotateY(calc(var(--s)*-46deg)) rotateX(calc(var(--s)*9deg)) scale(calc(1 - var(--s)*.14))}
+.lay{position:absolute;inset:0;border-radius:18px;transform:translateZ(calc(var(--s)*var(--z)*1px));overflow:hidden}
+.lay::after{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid #fff;opacity:calc(var(--s)*.75)}
+.l1{background:#f4f6f9;box-shadow:0 50px 90px -30px rgba(4,20,60,.55)}
+.l2 span{position:absolute;left:0;right:0;font-kerning:none;top:13%;text-align:center;color:var(--red);font:900 100px/.8 Anybody,sans-serif;font-stretch:55%;letter-spacing:.01em}
+.l3 img{position:absolute;width:158%;left:-29%;bottom:0;max-width:none}
+.l4 svg{position:absolute;inset:0;width:100%;height:100%}
+.l4 text{font:700 29px Anybody,sans-serif;font-stretch:100%;fill:var(--red)}
+.l4 em{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:rgba(20,24,32,.86);color:#fff;border-radius:7px;padding:4px 14px;font-style:normal;font-size:15px}
+.pull{margin-top:34px;display:block;max-width:420px}
+.pull span{display:block;margin-bottom:8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;color:inherit;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:currentColor}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-16px;border-radius:50%;background:var(--sun);border:0;box-shadow:0 6px 18px rgba(4,20,60,.35)}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--sun);border:0}
+
+.do{position:relative;z-index:3;padding:clamp(130px,22vh,240px) var(--gut) 0;max-width:1500px;margin:auto}
+.do dl{margin:clamp(36px,6vh,70px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,6vh,64px) clamp(28px,4.5vw,80px)}
+.do dt{font:300 clamp(30px,2.6vw,42px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.03em}
+.do dd{margin:12px 0 0;max-width:30em}
+.any{margin-top:clamp(64px,12vh,130px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);align-items:end}
+.any h3{font:300 clamp(40px,5.6vw,86px)/1 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.any p{margin:0;max-width:30em}
+@media(max-width:760px){.any{grid-template-columns:1fr}}
+
+.steps{position:relative;z-index:3;padding:clamp(130px,22vh,240px) var(--gut) 0;max-width:1500px;margin:auto}
+.steps h2{max-width:11em}
+.steps ol{list-style:none;counter-reset:s;margin:clamp(40px,7vh,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px)}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:200 clamp(84px,9vw,150px)/.8 Newsreader,Georgia,serif;letter-spacing:-.05em;color:var(--sun);margin-bottom:26px}
+.steps h3{font:300 clamp(30px,2.6vw,42px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.03em}
+.steps p{margin:12px 0 0;max-width:24em}
+.ask{position:relative;z-index:3;padding:clamp(130px,22vh,240px) var(--gut) 0;max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:start}
+.ask summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:10px 0;font:300 clamp(25px,2.4vw,38px)/1.12 Newsreader,Georgia,serif;letter-spacing:-.025em}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--sun) 0 0) center/100% 2px no-repeat,linear-gradient(var(--sun) 0 0) center/2px 100% no-repeat;transition:transform .3s}
+.ask details[open] summary::after{transform:rotate(45deg)}
+.ask p{margin:0 0 26px;max-width:36em}
+
+.end{position:relative;z-index:3;min-height:100svh;padding:clamp(160px,28vh,300px) var(--gut) 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.end h2{font-size:clamp(62px,12.4vw,210px)}
+.end .btn{margin-top:36px;min-height:64px;font-size:19px;padding:0 36px}
+.end .at{margin-top:22px;font:300 clamp(23px,2.3vw,34px)/1.2 Newsreader,Georgia,serif;letter-spacing:-.02em}.at a{text-decoration-thickness:1px;text-underline-offset:6px;display:inline-block;padding:8px 0}
+footer{margin-top:auto;padding:90px 0 26px;width:100%;display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;font-size:14px;text-align:left}
+
+dialog{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh}
+dialog::backdrop{background:rgba(3,12,34,.9)}
+dialog[open]{display:grid;place-items:center}
+dialog video{height:min(88dvh,1280px);max-width:94vw;aspect-ratio:9/16;border-radius:18px;background:#000;display:block}
+.x{position:fixed;top:18px;right:18px;z-index:2;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:#fff;color:var(--ink);font-weight:600}
+
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ nav .opt{display:none}
+ .word{top:21%;line-height:.84}.word span{display:block}
+ .pitch{left:0;right:0;width:auto;padding:0 28px;text-align:center;bottom:118px;font-size:27px;text-wrap:balance}
+ .go{left:0;right:0;bottom:34px;display:grid;place-items:center}
+ #rail{--w:min(66vw,38vh)}
+ .craft{grid-template-columns:minmax(0,1fr)}.stage{height:min(112vw,620px)}
+ .do dl,.ask{grid-template-columns:minmax(0,1fr)}
+ .steps ol{grid-template-columns:minmax(0,1fr);gap:38px}
+ .steps li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:8px}.steps li::before{font-size:92px;margin:0;grid-row:1/3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav aria-label="Main">
+ <a class="me" href="#top">lightskycreativity</a>
+ <a href="#work">Work</a><a class="opt" href="#services">Services</a><a class="opt" href="#process">Process</a><a class="opt" href="#questions">Questions</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+ <h1 class="word" aria-label="lightskycreativity"><span aria-hidden="true">lightsky</span><span aria-hidden="true">creativity</span></h1>
+ <canvas id="front" aria-hidden="true"></canvas>
+ <p class="pitch">We edit videos people watch twice.</p>
+ <div class="go"><a class="btn" href="#work">Watch the work</a></div>
+</header>
+
+<main>
+<section class="work" id="work" aria-label="Work">
+ <div class="head"><h2>Pick a reel, turn the sound on</h2>
+  <div class="arrows"><button id="prev" aria-label="Previous reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Next reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+ <div id="rail" tabindex="0" aria-label="Reels, use left and right arrow keys"></div>
+ <div class="now" aria-live="polite"><h3 id="nt"></h3><p id="nd"></p></div>
+</section>
+
+<section class="craft" id="craft">
+ <div><h2>One frame, pulled apart</h2>
+  <p class="lead">Every shot is cut into layers, so the words can sit behind a head and the captions can bend around a shoulder. Drag to see what goes into a single second.</p>
+  <label class="pull" for="spread"><span>Pull the layers apart</span><input id="spread" type="range" min="0" max="100" value="62"></label></div>
+ <div class="stage"><div class="stack" id="stack" style="--s:.62">
+  <div class="lay l1" style="--z:-300"></div>
+  <div class="lay l2" style="--z:-100"><span id="fans">FANS</span></div>
+  <div class="lay l3" style="--z:100"><img src="media/avatar.webp" alt="AI avatar in a white t-shirt, cut out from the background"></div>
+  <div class="lay l4" style="--z:300"><svg viewBox="0 0 360 640" aria-hidden="true"><path id="arc" d="M34 440 Q180 570 326 440" fill="none"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%">An edit they send to</textPath></text></svg><em>everyone</em></div>
+ </div></div>
+</section>
+
+<section class="do" id="services">
+ <h2>If it’s a video, we can edit it</h2>
+ <p class="lead">lightskycreativity is a video editing studio for creators, coaches, businesses and brands. Short or long, filmed on a phone or a cinema camera, tall or wide.</p>
+ <dl>
+  <div><dt>Reels, Shorts and TikToks</dt><dd>Pauses and bad takes go, the hook moves to the front, and every line gets a picture.</dd></div>
+  <div><dt>YouTube videos</dt><dd>Long talks, vlogs and tutorials cut into a story people stay for, with chapters and graphics.</dd></div>
+  <div><dt>Podcasts and clips</dt><dd>Clean full episodes, plus the best moments cut into short clips with captions.</dd></div>
+  <div><dt>Ads and product videos</dt><dd>The product in the first seconds, one clear message, and a reason to tap.</dd></div>
+  <div><dt>Business and event videos</dt><dd>Interviews, launches, courses and events, edited to match your brand.</dd></div>
+  <div><dt>AI avatar videos</dt><dd>No camera, no problem. Send a script and an avatar says it for you.</dd></div>
+ </dl>
+ <div class="any"><h3>Show us any style. We’ll make your video in it.</h3><p>Seen an edit you love? Send the link. We’ll build that look around your clip, your words and your brand.</p></div>
+</section>
+
+<section class="steps" id="process">
+ <h2>From raw clip to finished video</h2>
+ <ol>
+  <li><h3>Send it</h3><p>Your raw clip or just a script, plus one video you like the look of.</p></li>
+  <li><h3>See the plan</h3><p>You get a storyboard, a price and a delivery date. Nothing starts until you say yes.</p></li>
+  <li><h3>We edit</h3><p>Cuts, captions, motion and sound, built around the words you say.</p></li>
+  <li><h3>Check and post</h3><p>Watch the draft, tell us what to change, then download the final video.</p></li>
+ </ol>
+</section>
+
+<section class="ask" id="questions">
+ <h2>Before you message</h2>
+ <div>
+  <details open><summary>What do I get at the end?</summary><p>A finished MP4, tall for Reels, Shorts and TikTok or wide for YouTube. Captions, motion and sound effects are already in it.</p></details>
+  <details><summary>How much does an edit cost?</summary><p>It depends on the length and how much motion it needs. Send the clip and you’ll have a fixed price before we start.</p></details>
+  <details><summary>Can you make a style I saw somewhere else?</summary><p>Yes. Send us the link and we’ll make your video in that style, with your own clip, words and brand.</p></details>
+  <details><summary>Do you only make AI avatar videos?</summary><p>No. We edit real footage of any kind. The Casinos reel on this page starts from a real podcast clip. The other people here are AI avatars.</p></details>
+  <details><summary>What if I don’t want to be on camera?</summary><p>Send a script. We make an AI avatar say it, then edit it like any other video.</p></details>
+  <details><summary>How should I film my clip?</summary><p>Face a window, and record somewhere quiet. Leave space above your head so words can sit behind you. Mistakes are fine, we cut them.</p></details>
+  <details><summary>Are the reels on this page client work?</summary><p>No, they’re our own demos, made to show what an edit can look like. Casinos is our edit of a public podcast clip: Gio Valiante on Raj Shamani’s show. They didn’t hire us and aren’t connected to us.</p></details>
+ </div>
+</section>
+
+<section class="end" id="contact">
+ <h2>Got a clip? Send it.</h2>
+ <p class="lead">Send your clip or script and one video you like. We’ll reply with a plan.</p>
+ <a class="btn" href="https://www.instagram.com/lightskycreativity/" target="_blank" rel="noopener">Message on Instagram</a>
+ <p class="at"><a href="https://www.instagram.com/lightskycreativity/" target="_blank" rel="noopener">@lightskycreativity</a><br><a href="mailto:lightskycreativity@gmail.com">lightskycreativity@gmail.com</a></p>
+ <footer><span>Casinos features Gio Valiante, from Raj Shamani’s podcast. The other people in these reels are AI avatars.</span><span>Looping gallery adapted from <a href="https://github.com/bizarro/infinite-webl-gallery" target="_blank" rel="noopener">Infinite WebGL Gallery</a>, MIT licence</span></footer>
+</section>
+</main>
+
+<dialog id="player" aria-label="Reel player"><button class="x" id="close">Close</button><video id="full" controls playsinline></video></dialog>
+
+<script>
+{
+/* ---------- edit this list to add or change reels ---------- */
+const REELS=[
+ {id:'casinos',t:'Casinos',d:'A real podcast clip, moved into a 3D casino. 31 seconds.'},
+ {id:'lets-make-one',t:'Let’s make one',d:'White space, curved captions and one red. 39 seconds.'},
+ {id:'just-for-show',t:'Just for show',d:'The words live inside the room. 28 seconds.'},
+ {id:'tell-the-story',t:'Tell the story',d:'Warm film look, torn paper and a museum. 29 seconds.'},
+ {id:'found-you',t:'Found you',d:'The “Just for show” script again, cut closer and darker. 28 seconds.'},
+ {id:'how-it-feels',t:'How it feels',d:'One chair, no voice, 8 seconds.'}];
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+
+/* ---------- names that fill the width ---------- */
+const word=document.querySelector('.word'),fit=()=>{
+ word.style.fontSize='100px';[...word.children].forEach(s=>s.style.fontSize='');const W=document.documentElement.clientWidth,two=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches,ws=[...word.children].map(s=>s.getBoundingClientRect().width);
+ if(two){word.style.fontSize='100px';[...word.children].forEach(s=>{s.style.display='inline-block';s.style.fontSize='100px';const w=s.getBoundingClientRect().width;s.style.display='';s.style.fontSize=100*Math.min(W-36,innerHeight*.62)/w+'px'})}
+ else{[...word.children].forEach(s=>s.style.fontSize='');word.style.fontSize=100*(W*.955)/(ws[0]+ws[1])+'px'}
+ const f=$('fans');f.style.fontSize='100px';f.style.display='inline-block';f.style.right='auto';const fw=f.offsetWidth;f.style.display='';f.style.right='0';f.style.fontSize=100*f.parentNode.offsetWidth*.86/fw+'px'};
+fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
+
+/* ---------- sky ---------- */
+const NOISE=`precision highp float;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+vec3 day(float p,vec3 a,vec3 b,vec3 c,vec3 d){return p<.42?mix(a,b,smoothstep(0.,.42,p)):p<.74?mix(b,c,smoothstep(.42,.74,p)):mix(c,d,smoothstep(.74,1.,p));}
+vec3 lit(float p){return day(p,vec3(1.),vec3(1.,.96,.88),vec3(.93,.56,.56),vec3(.30,.41,.70));}
+vec3 shd(float p){return day(p,vec3(.62,.79,.95),vec3(.79,.74,.80),vec3(.33,.21,.45),vec3(.06,.12,.30));}
+`;
+const VERT='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const make=(cv,frag,alpha)=>{const g=cv.getContext('webgl',{alpha,premultipliedAlpha:true,antialias:false});if(!g)return null;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},p=g.createProgram();
+ g.attachShader(p,sh(g.VERTEX_SHADER,VERT));g.attachShader(p,sh(g.FRAGMENT_SHADER,frag));g.linkProgram(p);g.useProgram(p);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ const c={};return{g,u:(k,...v)=>{c[k]??=g.getUniformLocation(p,k);g['uniform'+v.length+'f'](c[k],...v)},draw(){g.drawArrays(g.TRIANGLES,0,3)}}};
+const sky=make($('sky'),NOISE+`uniform vec2 r;uniform float t,p,y;
+void main(){vec2 v=gl_FragCoord.xy/r,q=vec2(v.x*r.x/r.y,v.y);
+ vec3 top=day(p,vec3(.16,.52,.93),vec3(.38,.62,.92),vec3(.20,.17,.42),vec3(.02,.05,.16)),low=day(p,vec3(.55,.81,1.),vec3(1.,.83,.60),vec3(.72,.30,.42),vec3(.08,.17,.40));
+ vec3 c=mix(low,top,smoothstep(0.,.95,v.y));
+ vec2 s=vec2((r.x>r.y?mix(.67,.22,p):mix(r.x/r.y>.7?.88:.80,.22,p))*r.x/r.y,mix(r.x>r.y?.405:.475,-.12,smoothstep(.12,.72,p)));float d=length(q-s);
+ c=mix(c,vec3(1.,.97,.88),clamp(exp(-d*3.4)*.62+exp(-d*d*520.)*.8,0.,1.)*(1.-smoothstep(.62,.8,p)));
+ float nt=smoothstep(.72,1.,p);vec2 m=vec2(.78*r.x/r.y,mix(1.25,.80,smoothstep(.93,1.,p)));float md=length(q-m);
+ c+=nt*(vec3(.95,.96,1.)*smoothstep(.046,.043,md)*(1.-.5*smoothstep(.040,.046,length(q-m-vec2(.018,.012))*0.+.0))+vec3(.4,.55,.95)*exp(-md*5.)*.28);
+ vec2 sp=vec2(q.x,q.y+y*.10)*70.,si=floor(sp);float st=h(si);c+=nt*step(.955,st)*smoothstep(.16,.0,length(fract(sp)-.5))*(.55+.45*sin(t*1.6+st*90.))*smoothstep(.15,.6,v.y);
+ vec2 w=vec2(q.x,(q.y-y*.55))*vec2(1.25,2.3)+vec2(t*.012,0.);float a=fbm(w+fbm(w*1.4+t*.006)*.7),b=fbm(w+vec2(.05,.10)+fbm(w*1.4+t*.006)*.7);
+ float k=smoothstep(.50,.78,a)*mix(.92,.55,nt);vec3 cl=mix(shd(p),lit(p),clamp(.62+(a-b)*4.2,0.,1.));
+ c=mix(c,cl,k);c+=(h(gl_FragCoord.xy+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`,false);
+
+/* ---------- clouds in front of the name; they part around the pointer ---------- */
+const front=make($('front'),NOISE+`uniform vec2 r,ptr;uniform float t,p,hero,base,open;
+void main(){vec2 v=vec2(gl_FragCoord.x/r.x,1.-gl_FragCoord.y/r.y);vec2 px=vec2(v.x*r.x,v.y*r.y);
+ vec2 q=px/hero;vec2 w=vec2(q.x,q.y)*vec2(1.7,2.7)+vec2(t*.02,9.);float f=fbm(w+fbm(w*1.3-t*.01)*.8),g=fbm(w+vec2(.05,-.10)+fbm(w*1.3-t*.01)*.8);
+ float e=q.y-base+(f-.5)*.72-open*.34*exp(-dot(q-ptr,q-ptr)*26.);float k=smoothstep(-.05,.10,e)*(1.-smoothstep(1.03,1.22,q.y+(f-.5)*.25));k=clamp(k,0.,1.)*.985;
+ vec3 cl=mix(shd(p),lit(p),clamp(.72+(f-g)*4.,0.,1.));gl_FragColor=vec4(cl*k,k);}`,true);
+const ptr={x:0,y:0,tx:0,ty:0,o:0,on:0};$('top').addEventListener('pointermove',e=>{const h=$('top').clientHeight;ptr.tx=e.clientX/h;ptr.ty=(e.clientY+scrollY)/h;if(!ptr.on&&ptr.o<.05){ptr.x=ptr.tx;ptr.y=ptr.ty}ptr.on=1});$('top').addEventListener('pointerleave',()=>ptr.on=0);
+const nav=document.querySelector('nav'),pitch=document.querySelectorAll('.pitch,.go');let navY=scrollY,last=0,t0=performance.now();
+const size=(c,k)=>{const w=Math.round(c.clientWidth*k),h=Math.round(c.clientHeight*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[w,h]};
+const frame=now=>{
+ requestAnimationFrame(frame);if(now-last<30&&last)return;last=now;if(document.hidden)return;
+ const t=calm?20:(now-t0)/1000+20,H=document.documentElement.scrollHeight-innerHeight,p=clamp(scrollY/H),y=scrollY/innerHeight;
+ document.body.classList.toggle('night',p>.52);document.body.classList.toggle('down',y>.35);if(Math.abs(scrollY-navY)>6){nav.classList.toggle('away',scrollY>navY&&y>.12);navY=scrollY}pitch.forEach(e=>e.style.opacity=clamp(1-(y-.12)*4));
+ if(sky){const[w,h]=size($('sky'),Math.min(1,900/innerWidth));sky.g.viewport(0,0,w,h);sky.u('r',w,h);sky.u('t',t);sky.u('p',p);sky.u('y',y);sky.draw()}
+ if(front&&y<1.4){const k=Math.min(devicePixelRatio||1,1.5,1800/innerWidth),[w,h]=size($('front'),k),g=front.g,hero=$('top').clientHeight*k;
+  ptr.x+=(ptr.tx-ptr.x)*.07;ptr.y+=(ptr.ty-ptr.y)*.07;ptr.o+=((calm?0:ptr.on)-ptr.o)*.05;
+  g.viewport(0,0,w,h);front.u('r',w,h);front.u('t',t);front.u('p',p);front.u('hero',hero);front.u('ptr',ptr.x,ptr.y);front.u('open',ptr.o);front.u('base',innerWidth>820&&innerWidth>innerHeight?.70:.66);front.draw()}
+ bend()};
+
+/* ---------- looping gallery: the wrap and speed-bend follow bizarro/infinite-webl-gallery (MIT) ---------- */
+const rail=$('rail'),N=REELS.length,play='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.2v17.6a1 1 0 0 0 1.5.86l14.6-8.8a1 1 0 0 0 0-1.72L6.500 2.340A1 1 0 0 0 5 3.200z"/></svg>';
+rail.innerHTML=[0,1,2].map(c=>REELS.map((r,i)=>`<button class="card" data-i="${i}" ${c!==1?'tabindex="-1" aria-hidden="true"':''} aria-label="Play ${r.t}"><i style="background-image:url(media/${r.id}.jpg)"></i><b>${play}</b></button>`).join('')).join('');
+const cards=[...rail.children];let step=0,cur=-1,prevX=0,speed=0;
+const measure=()=>{step=cards[1].offsetLeft-cards[0].offsetLeft};
+const to=(n,smooth=true)=>rail.scrollTo({left:n*step,behavior:smooth&&!calm?'smooth':'instant'});
+const at=()=>Math.round(rail.scrollLeft/step);
+function bend(){
+ if(!step)return;const x=rail.scrollLeft,top=rail.getBoundingClientRect();if(top.bottom<-200||top.top>innerHeight+200){pause();return}
+ speed+=((x-prevX)/innerWidth*10-speed)*.2;prevX=x;
+ cards.forEach((c,n)=>{const d=n-x/step;if(Math.abs(d)>4)return;const a=Math.abs(d);c.firstElementChild.style.transform=calm?'':`translateY(${a*a*9}px) translateZ(${-a*70}px) rotateY(${clamp(-d*13-speed*5,-50,50)}deg) rotateZ(${d*1.6}deg)`});
+ const n=clamp(at(),0,cards.length-1);if(n!==cur){cur=n;cards.forEach((c,k)=>c.classList.toggle('on',k===n));const r=REELS[n%N];if($('nt').textContent!==r.t){$('nt').textContent=r.t;$('nd').textContent=r.d}}
+ loop(cards[cur])}
+let home=N;let vid=null;const pause=()=>vid?.pause();
+function loop(c){if(calm||$('player').open){pause();return}if(vid?.parentNode?.parentNode===c){if(vid.paused)vid.play().catch(()=>{});return}
+ vid?.remove();vid=document.createElement('video');Object.assign(vid,{muted:true,loop:true,playsInline:true,src:`media/${REELS[c.dataset.i].id}-loop.mp4`,poster:`media/${REELS[c.dataset.i].id}.jpg`});vid.setAttribute('playsinline','');c.firstElementChild.append(vid);vid.play().catch(()=>{})}
+let idle;rail.addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{const n=at();home=(n%N)+N;if(n<N||n>=2*N){const k=home;rail.style.scrollSnapType='none';to(k,false);prevX=rail.scrollLeft;requestAnimationFrame(()=>rail.style.scrollSnapType='')}},140)},{passive:true});
+const move=d=>to(at()+d);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+const start=()=>{measure();to(home,false);prevX=rail.scrollLeft};start();addEventListener('resize',start);
+
+/* ---------- full reel ---------- */
+const box=$('player'),full=$('full');
+rail.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const n=cards.indexOf(c);if(n!==at()&&e.detail){to(n);return}const r=REELS[c.dataset.i];full.poster=`media/${r.id}.jpg`;full.src=`media/${r.id}.mp4`;box.showModal();full.play().catch(()=>{})});
+$('close').onclick=()=>box.close();box.addEventListener('click',e=>{if(e.target===box)box.close()});box.addEventListener('close',()=>{full.pause();full.removeAttribute('src');full.load()});
+
+/* ---------- layers ---------- */
+const sp=$('spread');sp.addEventListener('input',()=>$('stack').style.setProperty('--s',sp.value/100));
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
