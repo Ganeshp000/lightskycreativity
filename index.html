@@ -237,11 +237,12 @@ vec3 lit(float p){return day(p,vec3(1.),vec3(1.,.96,.88),vec3(.93,.56,.56),vec3(
 vec3 shd(float p){return day(p,vec3(.62,.79,.95),vec3(.79,.74,.80),vec3(.33,.21,.45),vec3(.06,.12,.30));}
 `;
 const VERT='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const make=(cv,frag,alpha)=>{const g=cv.getContext('webgl',{alpha,premultipliedAlpha:true,antialias:false});if(!g)return null;
+const make=(cv,frag,alpha)=>{try{return make2(cv,frag,alpha)}catch(e){return null}};
+const make2=(cv,frag,alpha)=>{const g=cv.getContext('webgl',{alpha,premultipliedAlpha:true,antialias:false});if(!g)return null;
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},p=g.createProgram();
  g.attachShader(p,sh(g.VERTEX_SHADER,VERT));g.attachShader(p,sh(g.FRAGMENT_SHADER,frag));g.linkProgram(p);g.useProgram(p);
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
- const c={};return{g,u:(k,...v)=>{c[k]??=g.getUniformLocation(p,k);g['uniform'+v.length+'f'](c[k],...v)},draw(){g.drawArrays(g.TRIANGLES,0,3)}}};
+ const c={};return{g,u:(k,...v)=>{if(!(k in c))c[k]=g.getUniformLocation(p,k);g['uniform'+v.length+'f'](c[k],...v)},draw(){g.drawArrays(g.TRIANGLES,0,3)}}};
 const sky=make($('sky'),NOISE+`uniform vec2 r;uniform float t,p,y;
 void main(){vec2 v=gl_FragCoord.xy/r,q=vec2(v.x*r.x/r.y,v.y);
  vec3 top=day(p,vec3(.16,.52,.93),vec3(.38,.62,.92),vec3(.20,.17,.42),vec3(.02,.05,.16)),low=day(p,vec3(.55,.81,1.),vec3(1.,.83,.60),vec3(.72,.30,.42),vec3(.08,.17,.40));
@@ -268,10 +269,10 @@ const frame=now=>{
  requestAnimationFrame(frame);if(now-last<30&&last)return;last=now;if(document.hidden)return;
  const t=calm?20:(now-t0)/1000+20,H=document.documentElement.scrollHeight-innerHeight,p=clamp(scrollY/H),y=scrollY/innerHeight;
  document.body.classList.toggle('night',p>.52);document.body.classList.toggle('down',y>.35);if(Math.abs(scrollY-navY)>6){nav.classList.toggle('away',scrollY>navY&&y>.12);navY=scrollY}pitch.forEach(e=>e.style.opacity=clamp(1-(y-.12)*4));
- if(sky){const[w,h]=size($('sky'),Math.min(1,900/innerWidth));sky.g.viewport(0,0,w,h);sky.u('r',w,h);sky.u('t',t);sky.u('p',p);sky.u('y',y);sky.draw()}
+ try{if(sky){const[w,h]=size($('sky'),Math.min(1,900/innerWidth));sky.g.viewport(0,0,w,h);sky.u('r',w,h);sky.u('t',t);sky.u('p',p);sky.u('y',y);sky.draw()}
  if(front&&y<1.4){const k=Math.min(devicePixelRatio||1,1.5,1800/innerWidth),[w,h]=size($('front'),k),g=front.g,hero=$('top').clientHeight*k;
   ptr.x+=(ptr.tx-ptr.x)*.07;ptr.y+=(ptr.ty-ptr.y)*.07;ptr.o+=((calm?0:ptr.on)-ptr.o)*.05;
-  g.viewport(0,0,w,h);front.u('r',w,h);front.u('t',t);front.u('p',p);front.u('hero',hero);front.u('ptr',ptr.x,ptr.y);front.u('open',ptr.o);front.u('base',innerWidth>820&&innerWidth>innerHeight?.70:.66);front.draw()}
+  g.viewport(0,0,w,h);front.u('r',w,h);front.u('t',t);front.u('p',p);front.u('hero',hero);front.u('ptr',ptr.x,ptr.y);front.u('open',ptr.o);front.u('base',innerWidth>820&&innerWidth>innerHeight?.70:.66);front.draw()}}catch(e){}
  bend()};
 
 /* ---------- looping gallery: the wrap and speed-bend follow bizarro/infinite-webl-gallery (MIT) ---------- */
@@ -290,6 +291,7 @@ function bend(){
 let home=N;let vid=null;const pause=()=>vid?.pause();
 function loop(c){if(calm||$('player').open){pause();return}if(vid?.parentNode?.parentNode===c){if(vid.paused)vid.play().catch(()=>{});return}
  vid?.remove();vid=document.createElement('video');Object.assign(vid,{muted:true,loop:true,playsInline:true,src:`media/${REELS[c.dataset.i].id}-loop.mp4`,poster:`media/${REELS[c.dataset.i].id}.jpg`});vid.setAttribute('playsinline','');c.firstElementChild.append(vid);vid.play().catch(()=>{})}
+['touchend','click','scroll'].forEach(e=>addEventListener(e,()=>{if(vid&&vid.paused&&!calm&&!$('player').open)vid.play().catch(()=>{})},{passive:true}));
 let idle;rail.addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{const n=at();home=(n%N)+N;if(n<N||n>=2*N){const k=home;rail.style.scrollSnapType='none';to(k,false);prevX=rail.scrollLeft;requestAnimationFrame(()=>rail.style.scrollSnapType='')}},140)},{passive:true});
 const move=d=>to(at()+d);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
